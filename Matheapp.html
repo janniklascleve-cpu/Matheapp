@@ -1,0 +1,1476 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prozent- & Zins-Duell | Klasse 8</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f7ff',
+                            100: '#ebf0ff',
+                            500: '#4f46e5',
+                            600: '#4338ca',
+                            700: '#3730a3',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        /* Verhindert Flackern bei schnellen Fingertaps auf Mobilgeräten */
+        button, div {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col justify-between text-slate-800 antialiased">
+
+    <!-- Header -->
+    <header id="main-header" class="bg-white border-b border-slate-100 py-3.5 px-6 sticky top-0 z-40 shadow-sm transition-all">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="goHome()">
+                <div class="bg-brand-500 text-white p-2 rounded-xl shadow-md shadow-brand-500/20">
+                    <!-- Swords Inline SVG -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20m0-20L5 9h14l-7-7zM5 22h14" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-base font-bold tracking-tight text-slate-900 leading-none">Prozent- & Zins-Duell</h1>
+                    <p class="text-[10px] text-slate-500 mt-1">Das ultimative Trainingscamp • Klasse 8</p>
+                </div>
+            </div>
+            
+            <!-- Aktueller Schüler & Punkte -->
+            <div class="flex items-center space-x-3">
+                <div id="user-stats-header" class="flex items-center space-x-3 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
+                    <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                    <span id="header-username" class="text-xs font-semibold text-slate-700">Mathe-Profi</span>
+                    <span class="text-slate-300">|</span>
+                    <div class="flex items-center text-amber-600 font-bold text-xs">
+                        <span class="mr-1">⚡</span>
+                        <span id="header-score">0</span> Punkte
+                    </div>
+                </div>
+                
+                <!-- Notentsperrung Knopf -->
+                <button onclick="openUnlockModal()" class="text-[10px] font-semibold text-slate-400 hover:text-brand-600 border border-slate-200 hover:border-brand-200 px-2.5 py-1 rounded transition-all flex items-center space-x-1">
+                    <span>🗝️ Code / PIN</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Frame -->
+    <main class="flex-grow w-full max-w-6xl mx-auto p-4 md:p-6 flex flex-col justify-center items-center">
+
+        <!-- ================= WELTEN-MAP (DASHBOARD) ================= -->
+        <section id="screen-map" class="w-full space-y-6">
+            <div class="flex flex-col md:flex-row justify-between items-center bg-white p-4 rounded-xl border border-slate-200 shadow-sm gap-4">
+                <div class="text-center md:text-left">
+                    <h2 class="text-lg font-bold text-slate-900">Dein Lern-Dashboard</h2>
+                    <p class="text-slate-500 text-xs">Arbeite dich durch die Blöcke. Absolviere Basisaufgaben fehlerfrei (5/5), um das nächste Thema freizuschalten.</p>
+                </div>
+                <div class="text-right">
+                    <span class="text-[10px] text-slate-400 block font-bold uppercase tracking-wider">Gesamtpunkte</span>
+                    <span id="map-total-score" class="text-xl font-black text-brand-600">0</span>
+                </div>
+            </div>
+            
+            <!-- BLOCK A: PROZENTRECHNUNG -->
+            <div class="space-y-3">
+                <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-indigo-500"></span> Block A: Prozentrechnung
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Thema 1 -->
+                    <div id="card-t1" onclick="openTopicModal(1)" class="bg-white rounded-xl border-2 border-brand-100 p-4 cursor-pointer shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex items-start space-x-3">
+                        <div class="bg-indigo-100 text-indigo-700 font-extrabold text-sm w-8 h-8 rounded-lg flex items-center justify-center shrink-0">1</div>
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-slate-900 text-xs">Begrifflichkeiten</h4>
+                                <span id="badge-t1" class="text-[9px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded-full font-bold">Aktiv</span>
+                            </div>
+                            <p class="text-slate-500 text-[10px] mt-1">Grundwert, Prozentwert und Prozentsatz sicher im Text aufspüren.</p>
+                            <div id="stats-t1" class="mt-2 text-[9px] text-slate-400 flex justify-between">
+                                <span>Basisaufgaben: <span class="font-semibold text-slate-700">0/5</span></span>
+                                <span>Schnellrunden: <span class="font-semibold text-slate-700">0/10</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thema 2 -->
+                    <div id="card-t2" onclick="openTopicModal(2)" class="bg-white rounded-xl border border-slate-200 opacity-50 cursor-not-allowed p-4 shadow-sm transition-all flex items-start space-x-3">
+                        <div class="bg-indigo-100 text-indigo-700 font-extrabold text-sm w-8 h-8 rounded-lg flex items-center justify-center shrink-0">2</div>
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-slate-900 text-xs">Dreisatz & Formel</h4>
+                                <span id="badge-t2" class="text-[9px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded-full font-medium">Gesperrt</span>
+                            </div>
+                            <p class="text-slate-500 text-[10px] mt-1">Berechnungen mit beiden klassischen Rechenwegen meistern.</p>
+                            <div id="stats-t2" class="mt-2 text-[9px] text-slate-400 flex justify-between">
+                                <span>Basisaufgaben: <span class="font-semibold text-slate-700">0/5</span></span>
+                                <span>Schnellrunden: <span class="font-semibold text-slate-700">0/10</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thema 3 -->
+                    <div id="card-t3" onclick="openTopicModal(3)" class="bg-white rounded-xl border border-slate-200 opacity-50 cursor-not-allowed p-4 shadow-sm transition-all flex items-start space-x-3">
+                        <div class="bg-indigo-100 text-indigo-700 font-extrabold text-sm w-8 h-8 rounded-lg flex items-center justify-center shrink-0">3</div>
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-slate-900 text-xs">Sachzusammenhang</h4>
+                                <span id="badge-t3" class="text-[9px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded-full font-medium">Gesperrt</span>
+                            </div>
+                            <p class="text-slate-500 text-[10px] mt-1">Alltägliche Rabatte, Preiserhöhungen und Reallabore knacken.</p>
+                            <div id="stats-t3" class="mt-2 text-[9px] text-slate-400 flex justify-between">
+                                <span>Basisaufgaben: <span class="font-semibold text-slate-700">0/5</span></span>
+                                <span>Schnellrunden: <span class="font-semibold text-slate-700">0/10</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOCK B: ZINSRECHNUNG -->
+            <div class="space-y-3">
+                <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-amber-500"></span> Block B: Zinsrechnung
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Thema 4 -->
+                    <div id="card-t4" onclick="openTopicModal(4)" class="bg-white rounded-xl border border-slate-200 opacity-50 cursor-not-allowed p-4 shadow-sm transition-all flex items-start space-x-3">
+                        <div class="bg-amber-100 text-amber-700 font-extrabold text-sm w-8 h-8 rounded-lg flex items-center justify-center shrink-0">4</div>
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-slate-900 text-xs">Zins-Vokabeln</h4>
+                                <span id="badge-t4" class="text-[9px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded-full font-medium">Gesperrt</span>
+                            </div>
+                            <p class="text-slate-500 text-[10px] mt-1">Kapital, Zinsen und Zinssatz den Begriffen G, W und p% zuordnen.</p>
+                            <div id="stats-t4" class="mt-2 text-[9px] text-slate-400 flex justify-between">
+                                <span>Basisaufgaben: <span class="font-semibold text-slate-700">0/5</span></span>
+                                <span>Schnellrunden: <span class="font-semibold text-slate-700">0/10</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thema 5 -->
+                    <div id="card-t5" onclick="openTopicModal(5)" class="bg-white rounded-xl border border-slate-200 opacity-50 cursor-not-allowed p-4 shadow-sm transition-all flex items-start space-x-3">
+                        <div class="bg-amber-100 text-amber-700 font-extrabold text-sm w-8 h-8 rounded-lg flex items-center justify-center shrink-0">5</div>
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-slate-900 text-xs">Berechnung & Formel</h4>
+                                <span id="badge-t5" class="text-[9px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded-full font-medium">Gesperrt</span>
+                            </div>
+                            <p class="text-slate-500 text-[10px] mt-1">Jahreszinsen sicher berechnen unter Anwendung der Zinsformel.</p>
+                            <div id="stats-t5" class="mt-2 text-[9px] text-slate-400 flex justify-between">
+                                <span>Basisaufgaben: <span class="font-semibold text-slate-700">0/5</span></span>
+                                <span>Schnellrunden: <span class="font-semibold text-slate-700">0/10</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thema 6 -->
+                    <div id="card-t6" onclick="openTopicModal(6)" class="bg-white rounded-xl border border-slate-200 opacity-50 cursor-not-allowed p-4 shadow-sm transition-all flex items-start space-x-3">
+                        <div class="bg-amber-100 text-amber-700 font-extrabold text-sm w-8 h-8 rounded-lg flex items-center justify-center shrink-0">6</div>
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-slate-900 text-xs">Zins-Sachaufgaben</h4>
+                                <span id="badge-t6" class="text-[9px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded-full font-medium">Gesperrt</span>
+                            </div>
+                            <p class="text-slate-500 text-[10px] mt-1">Kreditlaufzeiten, Guthabenänderungen und Alltagsfragen klären.</p>
+                            <div id="stats-t6" class="mt-2 text-[9px] text-slate-400 flex justify-between">
+                                <span>Basisaufgaben: <span class="font-semibold text-slate-700">0/5</span></span>
+                                <span>Schnellrunden: <span class="font-semibold text-slate-700">0/10</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SOLO-SPIEL-SCREEN ================= -->
+        <section id="screen-game-solo" class="hidden w-full max-w-2xl">
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-lg p-5 md:p-6 flex flex-col justify-between min-h-[420px] w-full">
+                <div>
+                    <div class="flex justify-between items-center mb-3 pb-2 border-b border-slate-100">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-500" id="solo-level-title">THEMA 1</span>
+                            <h3 class="text-base font-bold text-slate-900" id="solo-level-subtitle">Begriffserkennung</h3>
+                        </div>
+                        <div class="bg-slate-100 text-slate-600 font-bold px-2.5 py-1 rounded-full text-[10px]" id="solo-progress-label">
+                            Aufgabe 1 von 5
+                        </div>
+                    </div>
+
+                    <!-- Zeitbalken für Zeit-Modus -->
+                    <div id="solo-timer-container" class="hidden w-full bg-slate-100 h-2 rounded-full mb-4 overflow-hidden">
+                        <div id="solo-timer-bar" class="bg-rose-500 h-full w-full transition-all duration-100"></div>
+                    </div>
+
+                    <!-- Aufgabenbox -->
+                    <div class="space-y-4">
+                        <div id="solo-question-text" class="text-slate-800 font-semibold text-sm md:text-base leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            Frage lädt...
+                        </div>
+                        <div id="solo-answers-container" class="space-y-2">
+                            <!-- Dynamische Antworten -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback & Weiter -->
+                <div class="mt-6 pt-3 border-t border-slate-100 flex flex-col space-y-3">
+                    <div id="solo-feedback-box" class="hidden rounded-xl p-3 transition-all">
+                        <p class="text-xs font-bold" id="solo-feedback-title"></p>
+                        <p class="text-[11px] mt-0.5" id="solo-feedback-text"></p>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <button onclick="quitLevel()" class="text-slate-400 hover:text-slate-600 font-semibold text-xs flex items-center space-x-1">
+                            <span>🚪 Abbrechen</span>
+                        </button>
+                        
+                        <div class="text-right text-[11px] font-medium text-slate-400">
+                            Punkte erzielt: <span id="solo-run-score-label" class="font-bold text-emerald-600">0 Punkte</span>
+                        </div>
+                        
+                        <button id="solo-next-btn" onclick="nextSoloQuestion()" class="hidden bg-brand-500 hover:bg-brand-600 text-white font-bold py-2 px-4 rounded-xl text-xs transition-all shadow-md shadow-brand-500/15 flex items-center space-x-1">
+                            <span>Weiter 👉</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ZWEI-SPIELER-DUELL-SCREEN ================= -->
+        <section id="screen-game-duel" class="hidden w-full h-[92vh] flex flex-col justify-between overflow-hidden p-1 max-w-2xl bg-slate-100 rounded-3xl border border-slate-300 relative font-sans">
+            
+            <!-- ====== SPIELER 2 BEREICH (Gedreht um 180 Grad für Gegenübersitzende) ====== -->
+            <div id="duel-pane-p2" class="h-[45%] bg-white rounded-2xl p-4 flex flex-col justify-between rotate-180 transition-all border border-slate-200">
+                <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                    <span class="text-xs font-bold text-red-600 flex items-center" id="duel-header-p2">👤 Spieler 2 (Rot)</span>
+                    <span class="bg-red-50 text-red-600 px-3 py-0.5 rounded-full text-xs font-extrabold"><span id="duel-score-p2">0</span> Pkt.</span>
+                </div>
+                
+                <!-- Frage für P2 -->
+                <div class="my-2 p-2 bg-slate-50 rounded-lg border border-slate-100 text-xs font-semibold text-slate-800 text-center" id="duel-question-p2">
+                    Frage lädt...
+                </div>
+
+                <!-- Antwortknöpfe für P2 -->
+                <div class="grid grid-cols-2 gap-2" id="duel-answers-p2">
+                    <!-- Antwort-Buttons -->
+                </div>
+            </div>
+
+            <!-- ====== MITTELKONSOLE (STATUS & DUELL-INFO) ====== -->
+            <div class="h-[8%] bg-slate-900 text-white flex justify-between items-center px-4 py-1 rounded-xl shadow-lg z-10 my-1 mx-2">
+                <button onclick="quitDuel()" class="text-rose-400 hover:text-rose-300 font-bold text-[10px] flex items-center space-x-1">
+                    <span>❌ Beenden</span>
+                </button>
+                <div class="text-center">
+                    <span class="text-[9px] text-slate-400 block uppercase font-bold tracking-widest" id="duel-round-label">DUELL - WER ZUERST 10 ERREICHT!</span>
+                    <span class="text-xs font-black text-emerald-400" id="duel-timer">120s übrig</span>
+                </div>
+                <div class="text-[10px] font-bold text-amber-400" id="duel-timer-center">
+                    Schnelligkeit entscheidet!
+                </div>
+            </div>
+
+            <!-- ====== SPIELER 1 BEREICH ====== -->
+            <div id="duel-pane-p1" class="h-[45%] bg-white rounded-2xl p-4 flex flex-col justify-between transition-all border border-slate-200">
+                <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                    <span class="text-xs font-bold text-indigo-600 flex items-center" id="duel-header-p1">👤 Schüler 1 (Blau)</span>
+                    <span class="bg-indigo-50 text-indigo-600 px-3 py-0.5 rounded-full text-xs font-extrabold"><span id="duel-score-p1">0</span> Pkt.</span>
+                </div>
+
+                <!-- Frage für P1 -->
+                <div class="my-2 p-2 bg-slate-50 rounded-lg border border-slate-100 text-xs font-semibold text-slate-800 text-center" id="duel-question-p1">
+                    Frage lädt...
+                </div>
+
+                <!-- Antwortknöpfe für P1 -->
+                <div class="grid grid-cols-2 gap-2" id="duel-answers-p1">
+                    <!-- Antwort-Buttons -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= THEMA DETAILED MODAL ================= -->
+    <div id="topic-detail-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl border border-slate-100 shadow-2xl max-w-md w-full p-6 space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <div>
+                    <span id="modal-topic-category" class="text-[9px] font-bold text-brand-500 uppercase tracking-wider">Thema 1</span>
+                    <h3 id="modal-topic-title" class="text-base font-bold text-slate-950">Begrifflichkeiten</h3>
+                </div>
+                <button onclick="closeTopicModal()" class="text-slate-400 hover:text-slate-600">
+                    <span class="text-xl">✕</span>
+                </button>
+            </div>
+            
+            <p class="text-xs text-slate-500">Wähle eine Spielvariante für diesen Themenbereich:</p>
+
+            <div class="space-y-3">
+                <!-- Basis-Modus -->
+                <button onclick="startMode('basis')" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-slate-50 transition-all flex items-center justify-between">
+                    <div>
+                        <strong class="text-xs text-slate-900 block font-bold">📘 Basis-Modus</strong>
+                        <span class="text-[10px] text-slate-500">5 Fragen • Jeweils 20 Punkte • Schaltet Folgekapitel frei (5/5 benötigt)</span>
+                    </div>
+                    <span class="text-xs bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-lg font-bold">Starten</span>
+                </button>
+
+                <!-- Schnellrunde -->
+                <button onclick="startMode('zeit')" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-slate-50 transition-all flex items-center justify-between">
+                    <div>
+                        <strong class="text-xs text-slate-900 block font-bold">⏱️ Zeit-Modus (60 Sek.)</strong>
+                        <span id="modal-zeit-limit-label" class="text-[10px] text-slate-500">Schnellrunde • Max 10 Durchgänge (0/10)</span>
+                    </div>
+                    <span class="text-xs bg-rose-50 text-rose-700 px-2.5 py-1 rounded-lg font-bold">Starten</span>
+                </button>
+
+                <!-- Duellmodus -->
+                <button onclick="startMode('duell')" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-slate-50 transition-all flex items-center justify-between">
+                    <div>
+                        <strong class="text-xs text-slate-900 block font-bold">⚔️ Duell-Modus am iPad</strong>
+                        <span class="text-[10px] text-slate-500">Gegenüber • 2 Min. • Einsatz: 50 Punkte • Gewinner erhält 200 XP</span>
+                    </div>
+                    <span class="text-xs bg-amber-50 text-amber-700 px-2.5 py-1 rounded-lg font-bold">Duellieren</span>
+                </button>
+
+                <!-- Gegen den Lehrer -->
+                <button onclick="startMode('lehrer-prompt')" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-slate-50 transition-all flex items-center justify-between">
+                    <div>
+                        <strong class="text-xs text-slate-900 block font-bold">🎓 Herausforderung: Lehrer-Duell</strong>
+                        <span class="text-[10px] text-slate-500">Real am iPad • Einsatz: 50 Punkte • Gewinnt +400 XP Jackpot!</span>
+                    </div>
+                    <span class="text-xs bg-slate-900 text-white px-2.5 py-1 rounded-lg font-bold">Fordern</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Passwort Freischaltung / Lehrer-Konsole Dialog -->
+    <div id="unlock-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+        <!-- VIEW 1: PIN-EINGABE -->
+        <div id="unlock-pin-view" class="bg-white rounded-2xl border border-slate-100 shadow-2xl max-w-sm w-full p-6 text-center space-y-4">
+            <div class="w-12 h-12 rounded-full bg-amber-50 text-amber-600 mx-auto flex items-center justify-center text-xl">
+                🗝️
+            </div>
+            <div class="space-y-1">
+                <h4 class="text-base font-bold text-slate-950">Code / PIN eingeben</h4>
+                <p class="text-xs text-slate-500">Gib die PIN ein, um die Lehrer-Konsole zu öffnen oder das Lehrer-Duell zu starten.</p>
+            </div>
+            <div>
+                <input type="text" id="unlock-code-input" placeholder="Freischalt-Code / PIN" 
+                       class="w-full text-center p-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-slate-900 text-sm font-semibold uppercase">
+            </div>
+            <div class="flex space-x-2">
+                <button onclick="closeUnlockModal()" class="w-1/2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 px-4 rounded-xl text-xs transition-all">
+                    Abbrechen
+                </button>
+                <button onclick="submitUnlockCode()" class="w-1/2 bg-brand-500 hover:bg-brand-600 text-white font-bold py-2 px-4 rounded-xl text-xs transition-all">
+                    Bestätigen
+                </button>
+            </div>
+        </div>
+
+        <!-- VIEW 2: INTERAKTIVE LEHRER-KONSOLE -->
+        <div id="unlock-console-view" class="hidden bg-white rounded-2xl border border-slate-100 shadow-2xl max-w-md w-full p-6 text-center space-y-4">
+            <div class="w-12 h-12 rounded-full bg-indigo-50 text-indigo-600 mx-auto flex items-center justify-center text-xl">
+                🎓
+            </div>
+            <h4 class="text-base font-bold text-slate-950">Lehrer-Kontrollzentrum</h4>
+            <p class="text-xs text-slate-500">Hier können Sie Punkte zuschreiben/abziehen, alle Level freischalten oder das Lehrer-Duell direkt starten.</p>
+            
+            <div class="border-t border-b border-slate-100 py-3 my-2 space-y-3 text-left">
+                <div>
+                    <span class="text-xs font-bold text-slate-700 block mb-1">Punkte-Manager (z.B. für Duelle)</span>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button onclick="adjustPoints(50)" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[10px] font-bold py-1.5 rounded-lg border border-emerald-200">+50 XP</button>
+                        <button onclick="adjustPoints(100)" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-950 text-[10px] font-bold py-1.5 rounded-lg border border-emerald-300">+100 XP</button>
+                        <button onclick="adjustPoints(-50)" class="bg-rose-50 hover:bg-rose-100 text-rose-800 text-[10px] font-bold py-1.5 rounded-lg border border-rose-200">-50 XP</button>
+                        <button onclick="adjustPoints(-100)" class="bg-rose-100 hover:bg-rose-200 text-rose-950 text-[10px] font-bold py-1.5 rounded-lg border border-rose-300">-100 XP</button>
+                    </div>
+                </div>
+                
+                <div>
+                    <span class="text-xs font-bold text-slate-700 block mb-1">Level-Steuerung</span>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="teacherUnlockAll()" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-semibold py-1.5 rounded-lg border border-indigo-200">Alle Level frei</button>
+                        <button onclick="teacherResetAll()" class="bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold py-1.5 rounded-lg border border-slate-200">Zurücksetzen</button>
+                    </div>
+                </div>
+                
+                <div>
+                    <span class="text-xs font-bold text-slate-700 block mb-1">Lehrer-Duell direkt starten</span>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button onclick="teacherStartLehrerDuel(1)" class="bg-slate-900 text-white text-[10px] py-1 rounded">Thema 1</button>
+                        <button onclick="teacherStartLehrerDuel(2)" class="bg-slate-900 text-white text-[10px] py-1 rounded">Thema 2</button>
+                        <button onclick="teacherStartLehrerDuel(3)" class="bg-slate-900 text-white text-[10px] py-1 rounded">Thema 3</button>
+                        <button onclick="teacherStartLehrerDuel(4)" class="bg-slate-900 text-white text-[10px] py-1 rounded">Thema 4</button>
+                        <button onclick="teacherStartLehrerDuel(5)" class="bg-slate-900 text-white text-[10px] py-1 rounded">Thema 5</button>
+                        <button onclick="teacherStartLehrerDuel(6)" class="bg-slate-900 text-white text-[10px] py-1 rounded">Thema 6</button>
+                    </div>
+                </div>
+            </div>
+            
+            <button onclick="closeUnlockModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2 rounded-xl text-xs transition-all">
+                Schließen
+            </button>
+        </div>
+    </div>
+
+    <!-- Custom Dialog / Modal (Kein alert) -->
+    <div id="custom-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl border border-slate-100 shadow-2xl max-w-sm w-full p-6 text-center space-y-4">
+            <div class="w-12 h-12 rounded-full bg-indigo-50 text-indigo-600 mx-auto flex items-center justify-center text-xl" id="modal-icon">
+                🔔
+            </div>
+            <div class="space-y-1">
+                <h4 id="modal-title" class="text-base font-bold text-slate-950">Aktion</h4>
+                <p id="modal-text" class="text-xs text-slate-500 leading-relaxed">Nachrichtentext</p>
+            </div>
+            <button onclick="closeCustomModal()" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-2.5 rounded-xl text-xs transition-all">
+                Verstanden
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="main-footer" class="bg-white border-t border-slate-100 py-3 px-6 text-center text-[10px] text-slate-400 transition-all">
+        <p>© 2026 Mathe-Lernwerkstatt | Entwickelt für den Unterricht in der 8. Klasse.</p>
+    </footer>
+
+    <!-- ================= JAVASCRIPT APP LOGIC ================= -->
+    <script>
+        let state = {
+            currentScreen: 'map',
+            username: 'Mathe-Profi',
+            score: 0, // Starts strictly at 0 XP
+            scores: { level1: 0, level2: 0, level3: 0, level4: 0, level5: 0, level6: 0, level99: 0 },
+            schnellrundenCount: { level1: 0, level2: 0, level3: 0, level4: 0, level5: 0, level6: 0 },
+            unlockedLevels: [1], // Level 1 is always unlocked
+            
+            // Solo Engine
+            currentLevel: 1, 
+            currentGameMode: 'basis', // 'basis', 'zeit', 'lehrer'
+            currentQuestionIdx: 0,
+            questionScore: 20,
+            soloRunScore: 0, 
+            isQuestionAnswered: false,
+            activeQuestion: null,
+            correctAnswersCount: 0, // Zählt richtige Antworten pro Solo-Lauf
+
+            // Zeit-Modus
+            timeTrialTimer: null,
+            timeRemaining: 60,
+            consecutiveCorrectAnswers: 0,
+
+            // Duell Engine
+            duelRound: 1,
+            duelScores: { p1: 0, p2: 0 },
+            isDuelRoundAnswered: false,
+            duelTimer: null,
+            duelTimeRemaining: 120, // 2 Minutes
+        };
+
+        let activeSelectedLevel = 1; 
+
+        // State laden
+        function loadStateFromLocalStorage() {
+            const saved = localStorage.getItem('prozent_duell_v6_state');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    state.username = parsed.username || 'Mathe-Profi';
+                    state.unlockedLevels = parsed.unlockedLevels || [1];
+                    state.scores = parsed.scores || { level1: 0, level2: 0, level3: 0, level4: 0, level5: 0, level6: 0, level99: 0 };
+                    state.schnellrundenCount = parsed.schnellrundenCount || { level1: 0, level2: 0, level3: 0, level4: 0, level5: 0, level6: 0 };
+                    state.score = parsed.score || 0; 
+                } catch (e) {
+                    console.log("Fehler beim Laden des Speicherstands");
+                }
+            }
+        }
+
+        // State sichern
+        function saveStateToLocalStorage() {
+            const toSave = {
+                username: state.username,
+                unlockedLevels: state.unlockedLevels,
+                scores: state.scores,
+                schnellrundenCount: state.schnellrundenCount,
+                score: state.score
+            };
+            localStorage.setItem('prozent_duell_v6_state', JSON.stringify(toSave));
+        }
+
+        // Generiere sicheren Duell-Transfer-Code
+        function generateClaimCode(points) {
+            const salt = "DuellSecret2026";
+            const hash = simpleHash(salt + points);
+            return `XP-CLAIM-${points}-${hash}`;
+        }
+
+        // Validiert einen eingegebenen Claim-Code
+        function verifyClaimCode(code) {
+            const match = code.match(/^XP-CLAIM-(\d+)-([0-9a-f]+)$/);
+            if (!match) return null;
+            const points = parseInt(match[1]);
+            const hash = match[2];
+            const salt = "DuellSecret2026";
+            if (simpleHash(salt + points) === hash) {
+                return points;
+            }
+            return null;
+        }
+
+        function simpleHash(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                const char = str.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            return Math.abs(hash).toString(16);
+        }
+
+        // Dashboard updaten
+        function updateMapScreen() {
+            document.getElementById('map-total-score').innerText = state.score;
+            updateUI();
+
+            for (let l = 1; l <= 6; l++) {
+                const card = document.getElementById(`card-t${l}`);
+                const badge = document.getElementById(`badge-t${l}`);
+                const stats = document.getElementById(`stats-t${l}`);
+
+                if (stats) {
+                    const isLevelCompleted = state.scores[`level${l}`] >= 100;
+                    stats.innerHTML = `
+                        <span>Basisaufgaben: <span class="font-semibold text-slate-700">${isLevelCompleted ? '5/5' : '0/5'}</span></span>
+                        <span>Schnellrunden: <span class="font-semibold text-slate-700">${state.schnellrundenCount[`level${l}`] || 0}/10</span></span>
+                    `;
+                }
+
+                if (card) {
+                    if (state.unlockedLevels.includes(l)) {
+                        card.classList.remove('opacity-50', 'cursor-not-allowed', 'border-slate-200');
+                        card.classList.add('border-brand-200', 'cursor-pointer');
+                        
+                        if (badge) {
+                            if (state.scores[`level${l}`] >= 100) {
+                                badge.innerText = "Meisterlich ⭐";
+                                badge.className = "text-[9px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded-full font-bold";
+                            } else {
+                                badge.innerText = "Aktiv 🏁";
+                                badge.className = "text-[9px] bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded-full font-semibold";
+                            }
+                        }
+                    } else {
+                        card.classList.add('opacity-50', 'cursor-not-allowed', 'border-slate-200');
+                        card.classList.remove('border-brand-200', 'cursor-pointer');
+                        if (badge) {
+                            badge.innerText = "Gesperrt 🔒";
+                            badge.className = "text-[9px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded-full font-medium";
+                        }
+                    }
+                }
+            }
+        }
+
+        // Thema anklicken
+        function openTopicModal(topicId) {
+            if (!state.unlockedLevels.includes(topicId)) {
+                showMessage("Thema gesperrt!", "Schließe erst die Basisaufgaben der vorherigen Themen ab, um dieses Thema freizuschalten.", "🔒");
+                return;
+            }
+
+            activeSelectedLevel = topicId;
+            const detailModal = document.getElementById('topic-detail-modal');
+            
+            // Titel befüllen
+            document.getElementById('modal-topic-category').innerText = `Thema ${topicId}`;
+            document.getElementById('modal-topic-title').innerText = getLevelSubtitle(topicId);
+
+            // Schnellrunden-Zähler aktualisieren
+            const count = state.schnellrundenCount[`level${topicId}`] || 0;
+            document.getElementById('modal-zeit-limit-label').innerHTML = `Schnellrunde • Max 10 Durchgänge (${count}/10)`;
+
+            detailModal.classList.remove('hidden');
+        }
+
+        function closeTopicModal() {
+            document.getElementById('topic-detail-modal').classList.add('hidden');
+        }
+
+        function switchScreen(screenId) {
+            const mapEl = document.getElementById('screen-map');
+            const gameSoloEl = document.getElementById('screen-game-solo');
+            const gameDuelEl = document.getElementById('screen-game-duel');
+            
+            if (mapEl) mapEl.classList.add('hidden');
+            if (gameSoloEl) gameSoloEl.classList.add('hidden');
+            if (gameDuelEl) gameDuelEl.classList.add('hidden');
+            
+            const header = document.getElementById('main-header');
+            
+            if (screenId === 'map') {
+                if (mapEl) mapEl.classList.remove('hidden');
+                if (header) header.classList.remove('hidden');
+            } else if (screenId === 'gameSolo') {
+                if (gameSoloEl) gameSoloEl.classList.remove('hidden');
+                if (header) header.classList.remove('hidden');
+            } else if (screenId === 'gameDuel') {
+                if (gameDuelEl) gameDuelEl.classList.remove('hidden');
+                if (header) header.classList.add('hidden'); // Blendet den Header im iPad-Duell komplett aus
+            }
+            state.currentScreen = screenId;
+        }
+
+        // ================= SPIELMODI ROUTER =================
+        function startMode(mode) {
+            closeTopicModal();
+            state.currentGameMode = mode;
+            state.currentLevel = activeSelectedLevel;
+
+            if (mode === 'basis') {
+                state.currentQuestionIdx = 0;
+                state.soloRunScore = 0;
+                state.correctAnswersCount = 0;
+                startBasisGame();
+            } else if (mode === 'zeit') {
+                const currentCount = state.schnellrundenCount[`level${state.currentLevel}`] || 0;
+                if (currentCount >= 10) {
+                    showMessage("Limit erreicht!", "Du hast die maximalen 10 Schnellrunden für dieses Thema bereits gespielt.", "⚠️");
+                    return;
+                }
+                state.schnellrundenCount[`level${state.currentLevel}`]++;
+                startTimeTrialMode();
+            } else if (mode === 'duell') {
+                if (state.score < 50) {
+                    showMessage("Zu wenig Punkte!", "Du benötigst mindestens 50 Punkte auf deinem Konto, um ein Duell zu starten. Spiele zuerst die Basisaufgaben oder Schnellrunden!", "💸");
+                    return;
+                }
+                startDuelMode();
+            } else if (mode === 'lehrer-prompt') {
+                openUnlockModal();
+                const codeInput = document.getElementById('unlock-code-input');
+                if (codeInput) codeInput.value = '';
+            }
+        }
+
+        function generateMathQuestion(level) {
+            const randomRange = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+            const randomElement = (arr) => arr[Math.floor(Math.random() * arr.length)];
+            
+            const names = ["Mia", "Noah", "Leon", "Emma", "Sofia", "Lias", "Ben", "Jonas", "Hanna", "Paul", "Clara", "Felix", "Marie", "Anna", "Luis"];
+            const gadgets = ["Fahrrad", "Smartphone", "Skateboard", "Sneaker", "Notebook", "Kopfhörer", "Gaming-Maus", "Smartwatch"];
+            const businesses = ["Supermarkt", "Kinosaal", "Zoo", "Freibad", "Reitstall", "Sportverein"];
+            const banks = ["Stadtsparkasse", "Volksbank", "Raiffeisenbank", "Sparda-Bank", "Postbank"];
+            
+            const pPool = [5, 10, 15, 20, 25, 30, 40, 50, 75];
+            const name = randomElement(names);
+            const gadget = randomElement(gadgets);
+            const business = randomElement(businesses);
+            const bank = randomElement(banks);
+            
+            if (level === 1) {
+                // Begriffs-Detektiv
+                const g = randomRange(5, 20) * 20; // 100 to 400
+                const p = randomElement(pPool);
+                const w = Math.round((g * p) / 100);
+                
+                const templates = [
+                    {
+                        text: `Im <strong>${business}</strong> gibt es insgesamt <strong>${g} Plätze</strong>. Bei der heutigen Veranstaltung sind genau <strong>${p}%</strong> aller Plätze mit Schülern belegt. Das entspricht <strong>${w} Personen</strong>.<br><br>Welche Rolle nimmt der Wert <strong>${w}</strong> ein?`,
+                        choices: ["Grundwert (G)", "Prozentwert (W)", "Prozentsatz (p%)", "Zinsen (Z)"],
+                        correct: 1,
+                        explain: `Der Prozentwert (W) stellt den konkreten Anteil dar (hier ${w} Personen).`
+                    },
+                    {
+                        text: `${name} möchte ein neues <strong>${gadget}</strong> für regulär <strong>${g} €</strong> kaufen. Wegen eines Sonderrabatts spart ${name} genau <strong>${p}%</strong>, was einem Preisnachlass von <strong>${w} €</strong> entspricht.<br><br>Was ist in dieser Aufgabe der <strong>Grundwert (G)</strong>?`,
+                        choices: [`${p}%`, `${w} €`, `${g} €`, "Die Ersparnis"],
+                        correct: 2,
+                        explain: `Der Grundwert (G) is das Ganze/der Startwert (100%), auf den sich alles bezieht (hier ${g} €).`
+                    },
+                    {
+                        text: `In einer Kiste liegen insgesamt <strong>${g} Äpfel</strong>. Davon sind genau <strong>${w} Stück</strong> faul, was einem Anteil von genau <strong>${p}%</strong> entspricht.<br><br>Was ist der <strong>Prozentsatz (p%)</strong>?`,
+                        choices: [`${g}`, `${w}`, `${p}%`, "Die faulen Äpfel"],
+                        correct: 2,
+                        explain: "Der Prozentsatz (p%) gibt das Verhältnis in Hundertsteln an und ist immer am Prozentzeichen (%) erkennbar."
+                    }
+                ];
+                return randomElement(templates);
+            }
+            
+            if (level === 2) {
+                // Dreisatz & Formel (Prozentwert W gesucht)
+                const g = randomRange(4, 25) * 20; // 80 to 500
+                const p = randomElement([5, 10, 20, 25, 50]);
+                const w = Math.round((g * p) / 100);
+                
+                const templates = [
+                    {
+                        text: `Berechne den Prozentwert (W) im Kopf oder auf einem Zettel:<br><br>Wie viel sind <strong>${p}%</strong> von einem Grundwert von <strong>${g} €</strong>?`,
+                        choices: shuffleArray([`${w} €`, `${w+15} €`, `${Math.max(1, w-5)} €`, `${w*2} €`]),
+                        correct: null,
+                        explain: `Formel: W = G • (p/100). Rechnung: ${g} • (${p}/100) = ${w} €.`
+                    },
+                    {
+                        text: `${name} hat <strong>${g} €</strong> gespart. Genau <strong>${p}%</strong> davon gibt ${name} für ein neues ${gadget} aus.<br><br>Wie viel Euro kostet das ${gadget}?`,
+                        choices: shuffleArray([`${w} €`, `${w+20} €`, `${Math.max(2, w-10)} €`, `${w*2} €`]),
+                        correct: null,
+                        explain: `Rechnung: ${p}% von ${g} € = ${g} • ${p/100} = ${w} €.`
+                    }
+                ];
+                const q = randomElement(templates);
+                q.correct = q.choices.indexOf(`${w} €`);
+                return q;
+            }
+
+            if (level === 3) {
+                // Sachzusammenhang (G und p% gesucht)
+                const g = randomRange(5, 15) * 40; // 200 to 600
+                const p = randomElement([10, 20, 25, 50]);
+                const w = Math.round((g * p) / 100);
+                
+                const templates = [
+                    {
+                        text: `In einem Fußballstadion sind <strong>${p}%</strong> aller Plätze mit Dauerkarten belegt. Das entspricht genau <strong>${w} Plätzen</strong>.<br><br>Wie viele Plätze hat das Stadion insgesamt (<strong>Grundwert G</strong>)?`,
+                        choices: shuffleArray([`${g} Plätze`, `${g+200} Plätze`, `${Math.round(g/2)} Plätze`, `${g*2} Plätze`]),
+                        correct: null,
+                        explain: `Formel: G = W • 100 / p. Rechnung: ${w} • 100 / ${p} = ${g} Plätze.`
+                    },
+                    {
+                        text: `${name} hat bereits <strong>${w} Seiten</strong> eines Buches gelesen. Das entspricht genau <strong>${p}%</strong> des gesamten Buches.<br><br>Wie viele Seiten hat das Buch insgesamt (<strong>Grundwert G</strong>)?`,
+                        choices: shuffleArray([`${g} Seiten`, `${g+100} Seiten`, `${Math.round(g/2)} Seiten`, `${g*2} Seiten`]),
+                        correct: null,
+                        explain: `Rechnung: G = W • 100 / p -> ${w} • 100 / ${p} = ${g} Seiten.`
+                    }
+                ];
+                const q = randomElement(templates);
+                q.correct = q.choices.indexOf(`${g} Plätze`) !== -1 ? q.choices.indexOf(`${g} Plätze`) : q.choices.indexOf(`${g} Seiten`);
+                return q;
+            }
+
+            if (level === 4) {
+                // Zins-Vokabeln
+                const k = randomRange(10, 100) * 100; // 1000 to 10000
+                const p = randomRange(1, 5);
+                const z = Math.round((k * p) / 100);
+                
+                const templates = [
+                    {
+                        text: `${name} legt bei der <strong>${bank}</strong> ein Guthaben von <strong>${k} €</strong> an. Nach einem Jahr zahlt die Bank genau <strong>${z} € Zinsen</strong>.<br><br>Welchem Begriff aus der Prozentrechnung entspricht das Kapital (<strong>${k} €</strong>)?`,
+                        choices: ["Grundwert (G)", "Prozentwert (W)", "Prozentsatz (p%)", "Zinssatz"],
+                        correct: 0,
+                        explain: "Das Kapital (K) entspricht dem Grundwert (G). Es stellt das Ganze (100%) dar."
+                    },
+                    {
+                        text: `Bei einem jährlichen Zinssatz von <strong>${p}%</strong> erhält ${name} nach einem Jahr genau <strong>${z} € Zinsen</strong>.<br><br>Welchem Begriff aus der Prozentrechnung entsprechen die Zinsen (<strong>${z} €</strong>)?`,
+                        choices: ["Grundwert (G)", "Prozentwert (W)", "Prozentsatz (p%)", "Zinssatz"],
+                        correct: 1,
+                        explain: "Die Zinsen (Z) entsprechen dem Prozentwert (W). Sie sind der berechnete Anteil in Geld."
+                    }
+                ];
+                return randomElement(templates);
+            }
+
+            if (level === 5) {
+                // Zins-Berechnung (Formel)
+                const k = randomRange(10, 50) * 200; // 2000 to 10000
+                const p = randomRange(1, 6);
+                const z = Math.round((k * p) / 100);
+                
+                const templates = [
+                    {
+                        text: `Berechne die Jahreszinsen (Z):<br><br>${name} spart ein Kapital von <strong>${k} €</strong> bei der ${bank} zu einem Zinssatz von <strong>${p}%</strong>.`,
+                        choices: shuffleArray([`${z} €`, `${z+20} €`, `${Math.max(5, z-10)} €`, `${z*2} €`]),
+                        correct: null,
+                        explain: `Zinsen = Kapital • Zinssatz / 100. Rechnung: ${k} • ${p} / 100 = ${z} €.`
+                    },
+                    {
+                        text: `Bestimme das angelegte Kapital (K):<br><br>Bei einem jährlichen Zinssatz von <strong>${p}%</strong> zahlt die Bank genau <strong>${z} € Zinsen</strong> aus.`,
+                        choices: shuffleArray([`${k} €`, `${k+1000} €`, `${Math.round(k/2)} €`, `${k*1.5} €`]),
+                        correct: null,
+                        explain: `Kapital = Zinsen • 100 / Zinssatz. Rechnung: ${z} • 100 / ${p} = ${k} €.`
+                    }
+                ];
+                const q = randomElement(templates);
+                q.correct = q.choices.indexOf(`${z} €`) !== -1 ? q.choices.indexOf(`${z} €`) : q.choices.indexOf(`${k} €`);
+                return q;
+            }
+
+            if (level === 6) {
+                // Zins-Sachaufgaben (Monate/Tage)
+                const k = randomRange(10, 40) * 300; // 3000 to 12000
+                const p = randomRange(2, 5);
+                const z_jahr = Math.round((k * p) / 100);
+                const months = randomElement([3, 4, 6, 9]);
+                const z_months = Math.round((z_jahr * months) / 12);
+                
+                const templates = [
+                    {
+                        text: `${name} legt ein Kapital von <strong>${k} €</strong> zu <strong>${p}%</strong> für genau <strong>${months} Monate</strong> an.<br><br>Wie viele Zinsen erhält ${name}?`,
+                        choices: shuffleArray([`${z_months} €`, `${z_jahr} €`, `${Math.max(10, z_months-20)} €`, `${z_months*2} €`]),
+                        correct: null,
+                        explain: `Jahreszinsen: ${k} • ${p} / 100 = ${z_jahr} €. Zinsen für ${months} Monate: ${z_jahr} € • ${months} / 12 = ${z_months} €.`
+                    }
+                ];
+                const q = randomElement(templates);
+                q.correct = q.choices.indexOf(`${z_months} €`);
+                return q;
+            }
+        }
+
+        function startBasisGame() {
+            const titleEl = document.getElementById('solo-level-title');
+            const subtitleEl = document.getElementById('solo-level-subtitle');
+            const timerContainer = document.getElementById('solo-timer-container');
+
+            titleEl.innerText = `THEMA ${state.currentLevel}`;
+            subtitleEl.innerText = getLevelSubtitle(state.currentLevel) + " (Basis)";
+            timerContainer.classList.add('hidden');
+
+            loadSoloQuestion();
+            switchScreen('gameSolo');
+        }
+
+        function loadSoloQuestion() {
+            state.isQuestionAnswered = false;
+            state.questionScore = 20; // Default points per question
+
+            // Auto-Close check for exactly 10 questions in Schnellrunde
+            if (state.currentGameMode === 'zeit' && state.currentQuestionIdx >= 10) {
+                stopTimeTrial();
+                showMessage("Schnellrunde beendet!", `Hervorragend! Du hast alle 10 Aufgaben absolviert und in diesem Durchlauf ${state.scores[`level${state.currentLevel}`]} Punkte verdient!`, "⏱️");
+                quitLevel();
+                return;
+            }
+
+            const nextBtn = document.getElementById('solo-next-btn');
+            if (nextBtn) nextBtn.classList.add('hidden');
+            
+            const feedbackBox = document.getElementById('solo-feedback-box');
+            if (feedbackBox) feedbackBox.classList.add('hidden');
+            
+            state.activeQuestion = generateMathQuestion(state.currentLevel);
+
+            const qTextEl = document.getElementById('solo-question-text');
+            if (qTextEl) qTextEl.innerHTML = state.activeQuestion.text;
+
+            const progressLabel = document.getElementById('solo-progress-label');
+            if (progressLabel) {
+                if (state.currentGameMode === 'zeit') {
+                    progressLabel.innerText = `Aufgabe ${state.currentQuestionIdx + 1} von 10`;
+                } else {
+                    progressLabel.innerText = `Aufgabe ${state.currentQuestionIdx + 1} von 5`;
+                }
+            }
+
+            document.getElementById('solo-run-score-label').innerText = `${state.soloRunScore} Punkte`;
+
+            const maxScoreEl = document.getElementById('solo-max-score');
+            if (maxScoreEl) {
+                maxScoreEl.innerText = "20 Punkte";
+                maxScoreEl.className = "font-bold text-emerald-600";
+            }
+
+            const container = document.getElementById('solo-answers-container');
+            if (container) {
+                container.innerHTML = '';
+
+                state.activeQuestion.choices.forEach((choice, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = "w-full text-left p-3 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-slate-50 transition-all font-medium text-xs flex justify-between items-center group";
+                    btn.onclick = () => selectSoloAnswer(idx);
+                    btn.innerHTML = `
+                        <span>${choice}</span>
+                        <span class="w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center text-[10px] text-transparent group-hover:border-brand-500 transition-all font-bold">✓</span>
+                    `;
+                    container.appendChild(btn);
+                });
+            }
+        }
+
+        function selectSoloAnswer(choiceIdx) {
+            if (state.isQuestionAnswered) return;
+            state.isQuestionAnswered = true;
+
+            const q = state.activeQuestion;
+            const isCorrect = choiceIdx === q.correct;
+
+            const container = document.getElementById('solo-answers-container');
+            if (container) {
+                const buttons = container.getElementsByTagName('button');
+                for (let i = 0; i < buttons.length; i++) {
+                    buttons[i].disabled = true;
+                    if (i === q.correct) {
+                        buttons[i].className = "w-full text-left p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold text-xs flex justify-between items-center transition-all";
+                        buttons[i].innerHTML += `<span class="bg-emerald-500 text-white w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold">✓</span>`;
+                    } else if (i === choiceIdx) {
+                        buttons[i].className = "w-full text-left p-3 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-semibold text-xs flex justify-between items-center transition-all";
+                        buttons[i].innerHTML += `<span class="bg-rose-500 text-white w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold">✗</span>`;
+                    } else {
+                        buttons[i].className = "w-full text-left p-3 rounded-xl border border-slate-100 bg-white text-slate-300 text-xs flex justify-between items-center opacity-40 transition-all";
+                    }
+                }
+            }
+
+            const feedbackBox = document.getElementById('solo-feedback-box');
+            const feedbackTitle = document.getElementById('solo-feedback-title');
+            const feedbackText = document.getElementById('solo-feedback-text');
+
+            if (feedbackBox) feedbackBox.classList.remove('hidden');
+
+            if (isCorrect) {
+                state.correctAnswersCount++;
+                if (state.currentGameMode === 'basis') {
+                    state.soloRunScore += state.questionScore;
+                    state.score += state.questionScore;
+                } else if (state.currentGameMode === 'zeit') {
+                    state.consecutiveCorrectAnswers++;
+                    const climbingPoints = 5 + (state.consecutiveCorrectAnswers * 5); 
+                    state.scores[`level${state.currentLevel}`] += climbingPoints;
+                    state.score += climbingPoints;
+                }
+                
+                if (feedbackBox) feedbackBox.className = "w-full text-left p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold text-xs transition-all";
+                if (feedbackTitle) feedbackTitle.innerText = "Richtig!";
+                if (feedbackText) feedbackText.innerText = `Klasse! Du hast wertvolle Punkte verdient.`;
+            } else {
+                if (state.currentGameMode === 'zeit') {
+                    state.consecutiveCorrectAnswers = 0; 
+                }
+                if (feedbackBox) feedbackBox.className = "w-full text-left p-3 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-semibold text-xs transition-all";
+                if (feedbackTitle) feedbackTitle.innerText = "Knapp daneben!";
+                if (feedbackText) feedbackText.innerHTML = `<strong>Erklärung:</strong> ${q.explain}`;
+            }
+
+            document.getElementById('solo-run-score-label').innerText = `${state.soloRunScore} Punkte`;
+
+            const nextBtn = document.getElementById('solo-next-btn');
+            if (nextBtn) {
+                nextBtn.classList.remove('hidden');
+                // Dynamically change next button label on the 5th / 10th question
+                const isLastQuestion = (state.currentGameMode === 'zeit' && state.currentQuestionIdx === 9) || 
+                                       (state.currentGameMode === 'basis' && state.currentQuestionIdx === 4);
+                if (isLastQuestion) {
+                    nextBtn.innerHTML = `<span>Auswerten & Beenden 🏁</span>`;
+                } else {
+                    nextBtn.innerHTML = `<span>Weiter 👉</span>`;
+                }
+            }
+            
+            updateUI();
+            saveStateToLocalStorage();
+        }
+
+        function nextSoloQuestion() {
+    if (state.currentGameMode === 'zeit') {
+        if (state.currentQuestionIdx < 9) {
+            state.currentQuestionIdx++;
+            loadSoloQuestion();
+        } else {
+            stopTimeTrial();
+            showMessage("Schnellrunde beendet!", `Hervorragend! Du hast alle 10 Aufgaben absolviert und in diesem Durchlauf ${state.scores[`level${state.currentLevel}`]} Punkte verdient!`, "⏱️");
+            quitLevel();
+        }
+    } else {
+        // Normal Basis Mode (5 Fragen)
+        if (state.currentQuestionIdx < 4) {
+            state.currentQuestionIdx++;
+            loadSoloQuestion();
+        } else {
+            // Auswertung der Leistung
+            state.scores[`level${state.currentLevel}`] = Math.max(state.scores[`level${state.currentLevel}`], state.soloRunScore);
+            const scoreThisRun = state.soloRunScore;
+            
+            if (scoreThisRun >= 100) { 
+                const nextLvl = state.currentLevel + 1;
+                if (nextLvl <= 6 && !state.unlockedLevels.includes(nextLvl)) {
+                    state.unlockedLevels.push(nextLvl);
+                    showMessage("Thema freigeschaltet! 🔓", `Hervorragend! Du hast alle 5 Aufgaben richtig beantwortet. Thema ${nextLvl} ist ab jetzt freigeschaltet!`, "🔓");
+                } else {
+                    showMessage("Klasse Leistung! 🌟", "Du hast alle 5 Aufgaben perfekt gelöst und deinen Meistertitel verteidigt!", "🌟");
+                }
+            } else {
+                showMessage("Geschafft! 🏁", `Du hast die Basisrunde beendet. Löse alle 5 Aufgaben richtig (100 Punkte), um das Folgekapitel freizuschalten. Du hattest diesmal ${scoreThisRun} XP.`, "🏁");
+            }
+            
+            // WICHTIG: Speichern und dann konsequent quitLevel() aufrufen
+            saveStateToLocalStorage();
+            quitLevel(); 
+        }
+    }
+}
+
+        // ================= 2. ZEIT-MODUS (60 SEKUNDEN SCHNELLRUNDE) =================
+        function startTimeTrialMode() {
+            state.timeRemaining = 60;
+            state.consecutiveCorrectAnswers = 0;
+            state.scores[`level${state.currentLevel}`] = 0;
+            state.currentQuestionIdx = 0;
+            state.soloRunScore = 0;
+
+            const titleEl = document.getElementById('solo-level-title');
+            const subtitleEl = document.getElementById('solo-level-subtitle');
+            const timerContainer = document.getElementById('solo-timer-container');
+
+            if (titleEl) titleEl.innerText = `SCHNELLRUNDE`;
+            if (subtitleEl) subtitleEl.innerText = `${getLevelSubtitle(state.currentLevel)} (Zeit)`;
+            if (timerContainer) timerContainer.classList.remove('hidden');
+
+            const timerBar = document.getElementById('solo-timer-bar');
+            if (timerBar) timerBar.style.width = "100%";
+
+            state.timeTrialTimer = setInterval(() => {
+                state.timeRemaining--;
+                const percent = (state.timeRemaining / 60) * 100;
+                if (timerBar) timerBar.style.width = `${percent}%`;
+
+                if (state.timeRemaining <= 0) {
+                    stopTimeTrial();
+                    showMessage("Die Zeit ist um!", `Schnellrunde beendet. Du hast in diesem Durchlauf ${state.scores[`level${state.currentLevel}`]} Punkte ergattert!`, "⏱️");
+                    quitLevel();
+                }
+            }, 1000);
+
+            loadSoloQuestion();
+            switchScreen('gameSolo');
+        }
+
+        function stopTimeTrial() {
+            if (state.timeTrialTimer) {
+                clearInterval(state.timeTrialTimer);
+                state.timeTrialTimer = null;
+            }
+        }
+
+        function startDuelMode() {
+            // Both regular duel and Teacher duel deduct exactly 50 points stake (Einsatz)
+            state.score -= 50;
+            updateUI();
+
+            state.duelRound = 1;
+            state.duelScores = { p1: 0, p2: 0 };
+            state.duelTimeRemaining = 120; 
+
+            // Configure headers and highlight styles
+            const p2Header = document.getElementById('duel-header-p2');
+            const p2Pane = document.getElementById('duel-pane-p2');
+            const p1Header = document.getElementById('duel-header-p1');
+
+            if (state.currentGameMode === 'lehrer') {
+                p2Header.innerHTML = "🎓 LEHRKRAFT (ROT) - HEIMSPIEL";
+                p1Header.innerHTML = "👤 DU (SCHÜLER - BLAU)";
+                
+                // Add distinctive visual border to make the Teacher side clearly recognizable
+                if (p2Pane) {
+                    p2Pane.classList.add('border-red-500', 'border-4', 'bg-red-50/10');
+                    p2Pane.classList.remove('border-slate-200');
+                }
+            } else {
+                p2Header.innerHTML = "👤 Spieler 2 (Rot)";
+                p1Header.innerHTML = `👤 ${state.username} (Blau)`;
+
+                // Restore default slate border
+                if (p2Pane) {
+                    p2Pane.classList.remove('border-red-500', 'border-4', 'bg-red-50/10');
+                    p2Pane.classList.add('border-slate-200');
+                }
+            }
+
+            document.getElementById('duel-score-p1').innerText = "0";
+            document.getElementById('duel-score-p2').innerText = "0";
+
+            const timerLabel = document.getElementById('duel-timer');
+            if (timerLabel) timerLabel.innerText = "120s übrig";
+
+            state.duelTimer = setInterval(() => {
+                state.duelTimeRemaining--;
+                if (timerLabel) timerLabel.innerText = `${state.duelTimeRemaining}s übrig`;
+
+                if (state.duelTimeRemaining <= 0) {
+                    stopDuelTimer();
+                    finishDuel();
+                }
+            }, 1000);
+
+            loadDuelRound();
+            switchScreen('gameDuel');
+        }
+
+        function loadDuelRound() {
+            state.isDuelRoundAnswered = false;
+            
+            const modeLabel = state.currentGameMode === 'lehrer' ? "CHALLENGE - GEGEN DEN LEHRER!" : "DUELL - WER ZUERST 10 ERREICHT!";
+            document.getElementById('duel-round-label').innerText = modeLabel;
+            
+            const q = generateMathQuestion(state.currentLevel);
+            state.activeQuestion = q;
+
+            document.getElementById('duel-question-p1').innerHTML = q.text;
+            document.getElementById('duel-question-p2').innerHTML = q.text;
+
+            buildDuelAnswers('p1');
+            buildDuelAnswers('p2');
+        }
+
+        function buildDuelAnswers(playerKey) {
+            const container = document.getElementById(`duel-answers-${playerKey}`);
+            if (container) {
+                container.innerHTML = '';
+
+                state.activeQuestion.choices.forEach((choice, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = "w-full text-center py-2 px-1 rounded-lg border border-slate-200 bg-slate-50 font-bold text-[10px] active:scale-95 transition-all text-slate-700";
+                    btn.onclick = () => selectDuelAnswer(playerKey, idx);
+                    btn.innerText = choice;
+                    container.appendChild(btn);
+                });
+            }
+        }
+
+        function selectDuelAnswer(playerKey, choiceIdx) {
+            if (state.isDuelRoundAnswered) return;
+            state.isDuelRoundAnswered = true;
+
+            const q = state.activeQuestion;
+            const isCorrect = choiceIdx === q.correct;
+            const opponentKey = playerKey === 'p1' ? 'p2' : 'p1';
+
+            const container = document.getElementById(`duel-answers-${playerKey}`);
+            if (container) {
+                const buttons = container.getElementsByTagName('button');
+                for (let i = 0; i < buttons.length; i++) {
+                    buttons[i].disabled = true;
+                    if (i === q.correct) {
+                        buttons[i].className = "w-full text-center py-2 px-1 rounded-lg border-2 border-emerald-500 bg-emerald-50 text-emerald-800 font-extrabold text-[10px]";
+                    } else if (i === choiceIdx) {
+                        buttons[i].className = "w-full text-center py-2 px-1 rounded-lg border-2 border-rose-500 bg-rose-50 text-rose-800 font-extrabold text-[10px]";
+                    } else {
+                        buttons[i].className = "w-full text-center py-2 px-1 rounded-lg border border-slate-100 bg-white text-slate-300 text-[10px] opacity-40";
+                    }
+                }
+            }
+
+            const oppContainer = document.getElementById(`duel-answers-${opponentKey}`);
+            if (oppContainer) {
+                const oppButtons = oppContainer.getElementsByTagName('button');
+                for (let i = 0; i < oppButtons.length; i++) {
+                    oppButtons[i].disabled = true;
+                    if (i === q.correct) {
+                        oppButtons[i].className = "w-full text-center py-2 px-1 rounded-lg border-2 border-emerald-500 bg-emerald-50 text-emerald-800 font-extrabold text-[10px] opacity-50";
+                    } else {
+                        oppButtons[i].className = "w-full text-center py-2 px-1 rounded-lg border border-slate-100 bg-white text-slate-200 text-[10px] opacity-20";
+                    }
+                }
+            }
+
+            const displayName = playerKey === 'p1' ? 'Blau (unten)' : (state.currentGameMode === 'lehrer' ? 'Lehrer (oben)' : 'Rot (oben)');
+
+            if (isCorrect) {
+                state.duelScores[playerKey]++;
+                showDuelCenterMessage(`${displayName} gewinnt die Runde!`);
+            } else {
+                state.duelScores[playerKey] = Math.max(0, state.duelScores[playerKey] - 1);
+                showDuelCenterMessage(`${displayName} Fehler! (-1 Pkt.)`);
+            }
+
+            document.getElementById('duel-score-p1').innerText = state.duelScores.p1;
+            document.getElementById('duel-score-p2').innerText = state.duelScores.p2;
+
+            setTimeout(() => {
+                if (state.duelScores.p1 >= 10 || state.duelScores.p2 >= 10) {
+                    stopDuelTimer();
+                    finishDuel();
+                } else {
+                    state.duelRound++;
+                    loadDuelRound();
+                    const timerCenter = document.getElementById('duel-timer-center');
+                    if (timerCenter) {
+                        timerCenter.innerText = "Schnelligkeit entscheidet!";
+                        timerCenter.className = "text-[10px] font-bold text-amber-400";
+                    }
+                }
+            }, 2500);
+        }
+
+        function showDuelCenterMessage(msg) {
+            const centerLabel = document.getElementById('duel-timer-center');
+            if (centerLabel) {
+                centerLabel.innerText = msg;
+                centerLabel.className = "text-[10px] font-black text-rose-300 animate-pulse";
+            }
+        }
+
+        function stopDuelTimer() {
+            if (state.duelTimer) {
+                clearInterval(state.duelTimer);
+                state.duelTimer = null;
+            }
+        }
+
+        function quitDuel() {
+            stopDuelTimer();
+            // Refund the exact 50 XP stake spent
+            state.score += 50; 
+            updateUI();
+            switchScreen('map');
+        }
+
+        function finishDuel() {
+            const p1 = state.duelScores.p1;
+            const p2 = state.duelScores.p2;
+            
+            let winnerText = "";
+            if (state.currentGameMode === 'lehrer') {
+                if (p1 > p2) {
+                    // Lehrerduell win yields the requested DOUBLE winnings (+400 XP)
+                    state.score += 400; 
+                    winnerText = `🏆 <strong>Sensationell!</strong> Du hast deine Lehrkraft face-to-face mit <strong>${p1} zu ${p2}</strong> geschlagen!<br>Du kassierst den doppelten Jackpot von <strong>+400 XP</strong>!`;
+                } else if (p2 > p1) {
+                    winnerText = `🏆 <strong>Die Lehrkraft gewinnt!</strong> Dein Lehrer schlägt dich mit <strong>${p2} zu ${p1}</strong>.<br>Lerne fleißig weiter und fordere ihn bald wieder heraus!`;
+                } else {
+                    // Draw refund
+                    state.score += 50; 
+                    winnerText = `🤝 <strong>Unentschieden!</strong> Ein packendes Unentschieden mit <strong>${p1} zu ${p1}</strong>. Dein Einsatz wird erstattet.`;
+                }
+            } else {
+                // Normal classmate duel
+                if (p1 > p2) {
+                    state.score += 200; 
+                    winnerText = `🏆 <strong>Blau (unten)</strong> gewinnt das Duell mit <strong>${p1} zu ${p2}</strong> Treffern!<br>Du erhältst den gesamten Jackpot von <strong>200 Punkten</strong>!`;
+                } else if (p2 > p1) {
+                    const claimCode = generateClaimCode(200);
+                    winnerText = `🏆 <strong>Rot (oben)</strong> gewinnt das Duell mit <strong>${p2} zu ${p1}</strong> Treffern!<br><br>
+                    Damit Spieler 2 den Gewinn auf seinem eigenen iPad einlösen kann, lautet sein <strong>Transfer-Code</strong>:<br>
+                    <div class="my-3 p-3 bg-slate-900 text-emerald-400 font-mono text-sm rounded-lg select-all border border-slate-700">${claimCode}</div>
+                    <em>Hinweis: Tippe dieses Code auf deinem eigenen iPad im Hauptmenü unter 'Code eingeben' ein, um dir deine 200 XP gutzuschreiben!</em>`;
+                } else {
+                    state.score += 50; // Refund bet
+                    winnerText = `🤝 Unentschieden! Beide haben <strong>${p1}</strong> Treffer erzielt.<br>Dein Einsatz wird komplett zurückerstattet.`;
+                }
+            }
+
+            showMessage("DUELL BEENDET!", winnerText, "⚔️");
+            saveStateToLocalStorage();
+            updateMapScreen();
+            switchScreen('map');
+        }
+
+        // ================= GENERAL HELPERS =================
+        function quitLevel() {
+            stopTimeTrial();
+            updateMapScreen();
+            switchScreen('map');
+        }
+
+        function getLevelSubtitle(level) {
+            const subs = {
+                1: "Begrifflichkeiten",
+                2: "Dreisatz & Formel",
+                3: "Sachzusammenhang",
+                4: "Zins-Vokabeln",
+                5: "Berechnung & Formel",
+                6: "Zins-Sachaufgaben"
+            };
+            return subs[level] || "";
+        }
+
+       function openUnlockModal() {
+    const codeInput = document.getElementById('unlock-code-input');
+    if (codeInput) codeInput.value = ''; // Diese Zeile leert das Feld
+    document.getElementById('unlock-modal').classList.remove('hidden');
+}
+
+        function closeUnlockModal() {
+            document.getElementById('unlock-modal').classList.add('hidden');
+            document.getElementById('unlock-pin-view').classList.remove('hidden');
+            document.getElementById('unlock-console-view').classList.add('hidden');
+        }
+
+        function submitUnlockCode() {
+            const entered = document.getElementById('unlock-code-input').value.trim().toUpperCase();
+            
+            if (!entered) {
+                showMessage("Achtung", "Bitte gib einen gültigen Code ein!", "⚠️");
+                return;
+            }
+
+            // Check claim code first
+            const claimedPoints = verifyClaimCode(entered);
+            if (claimedPoints !== null) {
+                state.score += claimedPoints;
+                updateMapScreen();
+                saveStateToLocalStorage();
+                closeUnlockModal();
+                showMessage("Duell-Punkte eingelöst!", `Dein Transfer-Code war gültig! Dir wurden erfolgreich <strong>+${claimedPoints} XP</strong> gutgeschrieben.`, "💰");
+                return;
+            }
+
+            let feedbackTitle = "Code aktiviert!";
+            let feedbackMsg = "";
+            let feedbackIcon = "🔓";
+
+            // Admin panel
+            if (entered === "2457" || entered === "ADMIN") {
+                document.getElementById('unlock-pin-view').classList.add('hidden');
+                document.getElementById('unlock-console-view').classList.remove('hidden');
+                return; 
+            }
+
+            // Level unlocks
+            if (entered === "ALLES") {
+                state.unlockedLevels = [1, 2, 3, 4, 5, 6];
+                feedbackMsg = "Hervorragend! Alle Themenbereiche (1 bis 6) wurden erfolgreich für dich freigeschaltet.";
+            } 
+            else if (entered === "THEMA2") {
+                unlockSpecificLevel(2);
+                feedbackMsg = "Thema 2 (Dreisatz & Formel) wurde erfolgreich freigeschaltet!";
+            } 
+            else if (entered === "THEMA3") {
+                unlockSpecificLevel(3);
+                feedbackMsg = "Thema 3 (Sachzusammenhang) wurde erfolgreich freigeschaltet!";
+            } 
+            else if (entered === "THEMA4") {
+                unlockSpecificLevel(4);
+                feedbackMsg = "Thema 4 (Zins-Vokabeln) wurde erfolgreich freigeschaltet!";
+            } 
+            else if (entered === "THEMA5") {
+                unlockSpecificLevel(5);
+                feedbackMsg = "Thema 5 (Berechnung & Formel) wurde erfolgreich freigeschaltet!";
+            } 
+            else if (entered === "THEMA6") {
+                unlockSpecificLevel(6);
+                feedbackMsg = "Thema 6 (Zins-Sachaufgaben) wurde erfolgreich freigeschaltet!";
+            } 
+            // Score modifiers
+            else if (entered === "EXTRA50") {
+                state.score += 50;
+                feedbackMsg = "Dir wurden erfolgreich <strong>+50 Punkte</strong> gutgeschrieben!";
+                feedbackIcon = "💰";
+            } 
+            else if (entered === "EXTRA100") {
+                state.score += 100;
+                feedbackMsg = "Dir wurden erfolgreich <strong>+100 Punkte</strong> gutgeschrieben!";
+                feedbackIcon = "💰";
+            } 
+            else if (entered === "ABZUG50") {
+                state.score = Math.max(0, state.score - 50);
+                feedbackMsg = "Es wurden erfolgreich <strong>50 Punkte</strong> von deinem Konto abgezogen.";
+                feedbackIcon = "📉";
+            } 
+            // Teacher Duel
+            else if (entered === "LEHRER") {
+                closeUnlockModal();
+                closeTopicModal();
+                // Both normal and Lehrerduell now deduct 50 points stake! Ensure they have enough score to start.
+                if (state.score < 50) {
+                    showMessage("Zu wenig Punkte!", "Du benötigst mindestens 50 Punkte auf deinem Konto, um das Lehrer-Duell zu starten. Spiele zuerst die Basisaufgaben oder Schnellrunden!", "💸");
+                    return;
+                }
+                state.currentGameMode = 'lehrer';
+                state.currentLevel = activeSelectedLevel;
+                startDuelMode();
+                return;
+            } 
+            // Full Reset
+            else if (entered === "RESET") {
+                state.unlockedLevels = [1];
+                state.scores = { level1: 0, level2: 0, level3: 0, level4: 0, level5: 0, level6: 0, level99: 0 };
+                state.score = 0;
+                feedbackMsg = "Sämtlicher Spielfortschritt und deine gesammelten Punkte wurden erfolgreich zurückgesetzt.";
+                feedbackIcon = "🔄";
+            } 
+            else {
+                showMessage("Falscher Code!", "Dieser Freischalt-Code ist ungültig. Bitte frage deine Lehrkraft nach dem passenden Code.", "❌");
+                return;
+            }
+
+            closeUnlockModal();
+            updateMapScreen();
+            saveStateToLocalStorage();
+            showMessage(feedbackTitle, feedbackMsg, feedbackIcon);
+        }
+
+        function unlockSpecificLevel(lvl) {
+            for (let i = 1; i <= lvl; i++) {
+                if (!state.unlockedLevels.includes(i)) {
+                    state.unlockedLevels.push(i);
+                }
+            }
+        }
+
+        // Lehrer-Konsole Aktionen
+        function adjustPoints(amount) {
+            state.score = Math.max(0, state.score + amount);
+            updateMapScreen();
+            updateUI();
+            saveStateToLocalStorage();
+            showMessage("Punkte angepasst", `Punktestand des Schülers wurde um <strong>${amount > 0 ? '+' : ''}${amount}</strong> angepasst.<br>Neuer Stand: <strong>${state.score} XP</strong>.`, "💰");
+        }
+
+        function teacherUnlockAll() {
+            state.unlockedLevels = [1, 2, 3, 4, 5, 6];
+            updateMapScreen();
+            saveStateToLocalStorage();
+            showMessage("Erfolgreich freigeschaltet!", "Alle Themenbereiche stehen jetzt bereit.", "🔓");
+        }
+
+        function teacherResetAll() {
+            state.unlockedLevels = [1];
+            state.scores = { level1: 0, level2: 0, level3: 0, level4: 0, level5: 0, level6: 0, level99: 0 };
+            state.score = 0;
+            updateMapScreen();
+            saveStateToLocalStorage();
+            showMessage("Zurückgesetzt!", "Fortschritt und Punkte wurden auf den Anfangszustand zurückgesetzt.", "🔄");
+        }
+
+        function teacherStartLehrerDuel(topicId) {
+            closeUnlockModal();
+            closeTopicModal();
+            state.currentGameMode = 'lehrer';
+            state.currentLevel = topicId;
+            startDuelMode();
+        }
+
+        function goHome() {
+            switchScreen('map');
+        }
+
+        function updateUI() {
+            const headerScore = document.getElementById('header-score');
+            if (headerScore) headerScore.innerText = state.score;
+            const statsHeader = document.getElementById('user-stats-header');
+            if (statsHeader) statsHeader.classList.remove('hidden');
+        }
+
+        // Initialize state on load
+        loadStateFromLocalStorage();
+        updateMapScreen();
+    </script>
+</body>
+</html>
